@@ -9,7 +9,7 @@
 
 set -euo pipefail
 
-REPO="${IMMUNEBENCH_REPO:-latchbio/immunebench-public}"
+REPO="${IMMUNEBENCH_REPO:-latchbio/ImmuneBench-Autoimmunity}"
 TAG="${IMMUNEBENCH_DATA_TAG:-data-v1}"
 BASE="https://github.com/${REPO}/releases/download/${TAG}"
 
