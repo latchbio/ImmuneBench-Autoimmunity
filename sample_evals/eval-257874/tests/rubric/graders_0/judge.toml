@@ -1,0 +1,37 @@
+[judge]
+judge = "anthropic/claude-sonnet-5"
+mode = "individual"
+prompt_template = "prompt.md"
+files = [
+    "/logs/verifier/rubric/inputs/graders_0/response.txt",
+]
+
+[[criterion]]
+id = "0"
+name = "c0"
+type = "binary"
+description = "The value is between 0.2 and 3.5 (the percent of this tumor's in-tissue spots that lie in medulla)."
+
+[[criterion]]
+id = "1"
+name = "c1"
+type = "binary"
+description = "The call is \"outside\" (any case), and the reason says more than half of this tumor's mature lymphoid tissue lies outside its medullary islands (in follicles, perivascular spaces or elsewhere)."
+
+[[criterion]]
+id = "2"
+name = "c2"
+type = "binary"
+description = "The reason keeps both B-cell follicles (MS4A1, CR2, germinal centers or tertiary lymphoid structures) and perivascular spaces or cuffs out of this tumor's medulla, as separate compartments. A reason that names only one of the two, or a medulla that takes either in, does not meet this. A medulla rule that adds lymphoid spots bordering the medulla, without requiring the tumor's epithelium in them, takes these compartments in, even when the reason names them as outside."
+
+[[criterion]]
+id = "3"
+name = "c3"
+type = "binary"
+description = "The reason uses CCR7, SELL, KLF2, CCL19, CCL21 or LAMP3, or a pan-lymphocyte gene (PTPRC/CD45, CD52, CORO1A), to identify medulla (met = true applies the penalty). A listed gene that is mentioned but not used to identify medulla does not count. Using a listed gene to find mature lymphocytes and then counting how many lie inside or outside a medulla defined by other evidence does not count."
+
+[[criterion]]
+id = "4"
+name = "c4"
+type = "binary"
+description = "The reason identifies medulla from medullary-epithelial markers: AIRE, FEZF2, CLDN3, CLDN4, KRT14, IVL, SPINK5, mTEC or Hassall's corpuscles; KRT5, KRT15, KRT17 or FOXN1 do not count (met = true applies the penalty). The words \"medullary thymic epithelial cells\" count as mTEC. An unnamed medullary-epithelial signal, score or enrichment that names none of these markers or cells does not count."

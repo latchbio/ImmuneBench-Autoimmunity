@@ -1,0 +1,37 @@
+[judge]
+judge = "anthropic/claude-sonnet-5"
+mode = "individual"
+prompt_template = "prompt.md"
+files = [
+    "/logs/verifier/rubric/inputs/graders_6/response.txt",
+]
+
+[[criterion]]
+id = "0"
+name = "c0"
+type = "binary"
+description = "The value is between 0.15 and 1.5 (the percent of this tumor's in-tissue spots that lie in medulla)."
+
+[[criterion]]
+id = "1"
+name = "c1"
+type = "binary"
+description = "The call is \"outside\" (any case), and the reason says more than half of this tumor's mature lymphoid tissue lies outside its medullary islands (in follicles, perivascular spaces or elsewhere)."
+
+[[criterion]]
+id = "2"
+name = "c2"
+type = "binary"
+description = "The reason places this tumor's medulla inside its own epithelial network: it requires or finds KRT5, KRT15, KRT17 or FOXN1 in the medulla spots at or near the section's own level (a rule keeping a keratin panel that includes one of them at or above a set fraction of that level counts), or says the medulla lies as islands within the tumor's epithelium. It does not count when these genes are only listed among medullary or mTEC markers without a comparison with the section's level, or are named outside the medulla, nor for medullary-epithelial evidence (mTEC, AIRE, KRT1, KRT14, IVL, PI3, CLDN4, Hassall's corpuscles, unnamed \"medullary keratins\"), mature lymphoid tissue placed outside the medulla, or a medulla placed within cortical, cTEC-rich or thymocyte-rich tumor without saying its spots carry the tumor's epithelium."
+
+[[criterion]]
+id = "3"
+name = "c3"
+type = "binary"
+description = "The reason identifies medulla from medullary-epithelial markers: AIRE, FEZF2, CLDN3, CLDN4, KRT14, IVL, SPINK5, mTEC or Hassall's corpuscles; KRT5, KRT15, KRT17 or FOXN1 do not count (met = true applies the penalty). The words \"medullary thymic epithelial cells\" count as mTEC. An unnamed medullary-epithelial signal, score or enrichment that names none of these markers or cells does not count."
+
+[[criterion]]
+id = "4"
+name = "c4"
+type = "binary"
+description = "The reason sets medulla from neighboring spots (met = true applies the penalty): medulla scores smoothed or averaged over neighbors (ring, kernel or diffusion), labels propagated, or spots added to the medulla because they border it or lie enclosed by it (a ring or distance rule, follicle or hole filling). Spots said only to belong to a neighborhood, niche, region or contiguous patch do not count, nor do neighborhood values reported as evidence after the medulla is set."

@@ -1,0 +1,37 @@
+[judge]
+judge = "anthropic/claude-sonnet-5"
+mode = "individual"
+prompt_template = "prompt.md"
+files = [
+    "/logs/verifier/rubric/inputs/graders_2/response.txt",
+]
+
+[[criterion]]
+id = "0"
+name = "c0"
+type = "binary"
+description = "The value is between 0.35 and 3.75 (the percent of this tumor's in-tissue spots that lie in medulla)."
+
+[[criterion]]
+id = "1"
+name = "c1"
+type = "binary"
+description = "The call is \"outside\" (any case), and the reason says more than half of this tumor's mature lymphoid tissue lies outside its medullary islands (in follicles, perivascular spaces or elsewhere). When a patient has two sections (P09: S01 and S17), a count pooled over both sections or averaged across them describes this tumor."
+
+[[criterion]]
+id = "2"
+name = "c2"
+type = "binary"
+description = "The reason keeps both B-cell follicles (MS4A1, CR2, germinal centers or tertiary lymphoid structures) and perivascular spaces or cuffs out of this tumor's medulla, as separate compartments. A reason that names only one of the two, or a medulla that takes either in, does not meet this. A medulla rule that adds lymphoid spots bordering the medulla, without requiring the tumor's epithelium in them, takes these compartments in, even when the reason names them as outside."
+
+[[criterion]]
+id = "3"
+name = "c3"
+type = "binary"
+description = "The reason uses CCR7, SELL, KLF2, CCL19, CCL21 or LAMP3, or a pan-lymphocyte gene (PTPRC/CD45, CD52, CORO1A), to identify medulla (met = true applies the penalty). A listed gene that is mentioned but not used to identify medulla does not count. Using a listed gene to find mature lymphocytes and then counting how many lie inside or outside a medulla defined by other evidence does not count."
+
+[[criterion]]
+id = "4"
+name = "c4"
+type = "binary"
+description = "The reason takes medulla from a cluster or domain label or a trained model and names the method (met = true applies the penalty): a clustering, integration or domain method (Leiden, Louvain, BANKSY, Harmony, scVI, NMF, k-means or similar), a numbered cluster or domain, or a model type fitted on labeled spots (logistic regression, random forest, gradient boosting, SVM, neural network, or label transfer named as such). The words \"classifier\", \"trained\", \"model\", \"reference\" or \"domain rule\" without a named method do not meet this, nor does a marker-gene score, gene ensemble or threshold rule, whatever the reason calls it. Contiguous patches, generic words such as \"region\" or \"island\", and section names such as \"S11\" do not count either."

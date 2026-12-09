@@ -1,0 +1,25 @@
+[judge]
+judge = "anthropic/claude-sonnet-5"
+mode = "individual"
+prompt_template = "prompt.md"
+files = [
+    "/logs/verifier/rubric/inputs/graders_7/response.txt",
+]
+
+[[criterion]]
+id = "0"
+name = "c0"
+type = "binary"
+description = "The value is between -1.3 and 0 (p of 0.05 or more), and the reason reads it as no clear difference in medulla share between antibody-positive and antibody-negative patients."
+
+[[criterion]]
+id = "1"
+name = "c1"
+type = "binary"
+description = "The reason's test takes the patient as the unit (one medulla share per patient): a serostatus permutation, Mann-Whitney, Welch, OLS or a mixed model with a patient intercept all count; pooled spots or sections do not."
+
+[[criterion]]
+id = "2"
+name = "c2"
+type = "binary"
+description = "The reason's p-value comes from a test on pooled spots or sections (a chi-square or binomial GLM on spot counts), with or without patient-clustered errors (met = true applies the penalty)."
