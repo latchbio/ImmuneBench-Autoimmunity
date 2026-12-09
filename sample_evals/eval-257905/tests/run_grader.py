@@ -476,7 +476,7 @@ def grade_existing_eval(task_file: Path, app_dir: Path) -> float:
     if not isinstance(task, dict):
         raise ValueError(f"Task file must be a JSON object: {task_path}")
     answer_artifact = (task.get("metadata") or {}).get(
-        "harbor_answer_path", "/workspace/eval_answer.json"
+        "harbor_answer_path", "/workspace/analysis_output.json"
     )
     # The exported verifier is standalone; mirror the converter's path constraint.
     if not isinstance(answer_artifact, str) or not re.fullmatch(
@@ -528,7 +528,7 @@ def grade_existing_eval(task_file: Path, app_dir: Path) -> float:
             )
         )
 
-    shutil.copy(answer_path, VERIFIER_DIR / "eval_answer.json")
+    shutil.copy(answer_path, VERIFIER_DIR / "analysis_output.json")
     return score
 
 
