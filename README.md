@@ -7,4 +7,4 @@ the benchmark set. These are provided in Harbor format under /sample_evals. Prio
 running the tasks, please remove the  canary  
 string under each respective instruction.md file.
 
-The ImmuneBench live leaderboard will be hosted at [benchmarks.bio/immunebench](benchmarks.bio/immunebench).
+The ImmuneBench live leaderboard will be hosted at [benchmarks.bio/autoimmunity](https://benchmarks.bio/autoimmunity).
